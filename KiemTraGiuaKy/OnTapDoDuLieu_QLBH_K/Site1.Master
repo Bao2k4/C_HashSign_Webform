@@ -1,0 +1,64 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="OnTapDoDuLieu_QLBH_K.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <style>
+        .container{
+            width:100%;
+            display:flex;
+            justify-content:space-between;
+        }
+        .left{
+            width:22%;
+        }
+        .mid{
+            width:50%;
+        }
+        .right{
+            width:22%;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form2" runat="server">
+            <div class="container">
+            <div class="left">
+                <h2>Danh mục đồ thể thao</h2>
+                <asp:DataList ID="DataList1" runat="server">
+                        <ItemTemplate>
+                            <asp:LinkButton ID="LinkButton1" runat="server" Text='<%# Eval("TenDM") %>' CommandArgument='<%# Eval("MaDM") %>' OnClick="LinkButton1_Click" Font-Underline="False"></asp:LinkButton>
+                        </ItemTemplate>
+                    </asp:DataList>
+        </div>
+            <div class="mid">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+        </div>
+            <div class="right">
+                     <div>
+                        <h3>Thống kê</h3>
+                         <br />
+                        Lượt truy cập:
+                        <span style="color:red;">
+                            <asp:Label ID="lblSoLuotTC" runat="server"></asp:Label>
+                        </span>
+                        <br />
+                        Online:
+                        <span style="color:red;">
+                            <asp:Label ID="lblOnline" runat="server"></asp:Label>
+                        </span>
+                    </div>
+
+                    Tổng số mặt hàng:
+                    <asp:Label ID="lblTongSP" runat="server" ForeColor="Red"></asp:Label>
+
+        </div>
+        </div>
+    </form>
+</body>
+</html>

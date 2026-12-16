@@ -1,0 +1,70 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="OnTapDoDuLieu_QLBH_K.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <link href="StyleSheet1.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form2" runat="server">
+        <div>
+            <header>
+                <asp:HyperLink CssClass="logo" ID="HyperLink1" runat="server">
+                    <asp:Image ID="Image1" runat="server" ImageUrl="./img/logo.jpg" />
+                </asp:HyperLink>
+                <nav>
+                    <asp:HyperLink ID="HyperLink2" runat="server">Trang Chủ</asp:HyperLink>
+                    <asp:HyperLink ID="HyperLink3" runat="server" NavigateUrl="~/product.aspx" >Sản Phẩm</asp:HyperLink>
+                    <asp:HyperLink ID="HyperLink4" runat="server">Giới Thiệu</asp:HyperLink>
+                    <asp:HyperLink ID="HyperLink5" runat="server">Dịch Vụ</asp:HyperLink>
+                    <asp:HyperLink ID="HyperLink6" runat="server">Nội Dung</asp:HyperLink>
+                    <asp:HyperLink ID="HyperLink7" runat="server">Đăng Ký</asp:HyperLink>
+                </nav>
+            </header>
+
+            <div class="banner"></div>
+
+            <div class="container">
+                <div class="sidebar">
+                    <h3>Danh mục hoa</h3>
+                    <br />
+                    <asp:DataList ID="DataList1" runat="server">
+                        <ItemTemplate>
+                            <asp:LinkButton ID="LinkButton1" runat="server" Text='<%# Eval("TenDM") %>' CommandArgument='<%# Eval("MaDM") %>' OnClick="LinkButton1_Click" Font-Underline="False"></asp:LinkButton>
+                        </ItemTemplate>
+                    </asp:DataList>
+
+                    <br />
+                     <div>
+                        <h3>Thống kê</h3>
+                         <br />
+                        Lượt truy cập:
+                        <span style="color:red;">
+                            <asp:Label ID="lblSoLuotTC" runat="server"></asp:Label>
+                        </span>
+                        <br />
+                        Online:
+                        <span style="color:red;">
+                            <asp:Label ID="lblOnline" runat="server"></asp:Label>
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="right">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+
+            <footer>
+                coppyRight @ 03 Quang Trung
+            </footer>
+        </div>
+    </form>
+</body>
+</html>
